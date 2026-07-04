@@ -52,7 +52,7 @@ export default function AdmissionProcess() {
   };
 
   return (
-    <section id="admissions" className="py-24 bg-white relative overflow-hidden">
+    <section id="admissions" className="py-32 bg-white relative overflow-hidden font-sans">
       {/* Curved separator top */}
       <div className="absolute top-0 left-0 w-full overflow-hidden leading-none">
         <svg className="relative block w-full h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -63,19 +63,20 @@ export default function AdmissionProcess() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
-          className="text-center mb-20"
+          className="text-center mb-20 max-w-3xl mx-auto"
           initial={{ opacity: 0, y: -40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <div className="inline-block px-6 py-2 bg-accent-400/10 rounded-full mb-6">
-            <span className="text-primary-500 font-semibold uppercase tracking-wider text-sm">Join Us</span>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="w-10 h-[2px] bg-accent-500"></div>
+            <span className="text-sm font-bold tracking-widest text-primary-600 uppercase">JOIN US</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-primary-500 mb-4">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
             Admission Process
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600">
             Simple steps to become part of our learning community
           </p>
         </motion.div>
@@ -89,7 +90,7 @@ export default function AdmissionProcess() {
           viewport={{ once: true, margin: "-100px" }}
         >
           {/* Connecting Line - Desktop */}
-          <div className="hidden lg:block absolute top-16 left-0 right-0 h-1 bg-primary-500/20"></div>
+          <div className="hidden lg:block absolute top-16 left-0 right-0 h-1 bg-primary-600/20"></div>
 
           {steps.map((step, idx) => {
             const Icon = step.icon;
@@ -99,26 +100,26 @@ export default function AdmissionProcess() {
                 className="relative"
                 variants={itemVariants}
               >
-                <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-glass text-center h-full border border-gray-100">
+                <div className="bg-white rounded-[2rem] p-8 shadow-sm text-center h-full border border-gray-100 hover:shadow-xl transition-all duration-300">
                   {/* Step Number */}
-                  <div className="w-20 h-20 bg-accent-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg relative">
-                    <div className="text-3xl font-bold text-primary-500">{step.step}</div>
+                  <div className="w-20 h-20 bg-accent-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg relative">
+                    <div className="text-3xl font-extrabold text-primary-900">{step.step}</div>
                     
                     {/* Icon on hover */}
                     <motion.div
-                      className="absolute inset-0 bg-primary-500 rounded-full flex items-center justify-center"
+                      className="absolute inset-0 bg-primary-600 rounded-full flex items-center justify-center"
                       initial={{ opacity: 0, scale: 0 }}
                       whileHover={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <Icon size={28} className="text-accent-400" />
+                      <Icon size={28} className="text-accent-500" />
                     </motion.div>
                   </div>
 
-                  <h3 className="text-xl font-bold text-primary-500 mb-3">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">
                     {step.title}
                   </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-600 text-sm leading-relaxed font-medium">
                     {step.description}
                   </p>
                 </div>
@@ -136,8 +137,8 @@ export default function AdmissionProcess() {
           viewport={{ once: true }}
         >
           <motion.button
-            className="inline-flex items-center gap-3 px-10 py-4 bg-accent-400 text-primary-500 font-bold rounded-xl hover:bg-accent-300 transition-all shadow-lg"
-            whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(244, 180, 0, 0.3)" }}
+            className="inline-flex items-center gap-3 px-10 py-4 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 transition-all shadow-lg shadow-primary-600/25 text-sm tracking-wide"
+            whileHover={{ scale: 1.05, boxShadow: "0 25px 50px rgba(31, 94, 59, 0.3)" }}
             whileTap={{ scale: 0.95 }}
           >
             Start Application Process

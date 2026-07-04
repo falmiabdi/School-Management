@@ -51,6 +51,11 @@ export default function Register() {
           grade: formData.grade,
           class: formData.class,
         }),
+        ...(formData.role === 'teacher' && {
+          subjectCode: formData.subjectCode || '',
+          classes: formData.classes || '',
+          background: formData.background || '',
+        }),
       };
       
       await api.post('/auth/register', registerData);

@@ -17,19 +17,19 @@ export class Teacher {
   @Prop({ required: true })
   email: string;
 
-  @Prop({ required: true })
+  @Prop()
   phone: string;
 
-  @Prop({ required: true })
+  @Prop()
   stream: string;
 
-  @Prop({ required: true })
+  @Prop()
   subjectCode: string;
 
-  @Prop({ required: true })
+  @Prop()
   grade: string;
 
-  @Prop({ required: true, type: [String] })
+  @Prop({ type: [String] })
   classes: string[]; // E.g., ['A', 'B', 'C']
 
   @Prop()

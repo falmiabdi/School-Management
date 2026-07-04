@@ -1,7 +1,9 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, GraduationCap, Award, BookOpen, Users, HelpCircle } from 'lucide-react';
-import heroImage from '../../../assets/hero.png';
+
+const heroVideo =
+  'https://res.cloudinary.com/drdkujv3t/video/upload/v1783099685/Hailuo_Video_Animate_this_exact_image_witho_529495838842744832_cohmba.mp4';
 
 export default function Hero() {
   const heroRef = useRef(null);
@@ -71,7 +73,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Right Content - Hero Image */}
+          {/* Right Content - Hero Video */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -81,7 +83,7 @@ export default function Hero() {
             {/* Background Primary Green Circle */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] lg:w-[450px] lg:h-[450px] rounded-full border-[8px] border-primary-500 z-0 opacity-10"></div>
             
-            {/* Main Image */}
+            {/* Main Video */}
             <motion.div
               animate={{
                 y: [0, -15, 0, 12, 0],
@@ -95,13 +97,18 @@ export default function Hero() {
                 repeat: Infinity,
                 repeatType: "loop",
               }}
-              className="relative z-10 w-full h-[500px] lg:h-[580px] flex items-end justify-center"
+              className="relative z-10 w-full h-[500px] lg:h-[580px]"
             >
-              <img
-                src={heroImage}
-                alt="Student holding books smiling"
-                className="max-h-full object-contain"
-              />
+              <div className="relative w-full h-full overflow-hidden rounded-[42px] p-4 bg-white/8 shadow-2xl border border-white/10">
+                <video
+                  src={heroVideo}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-full object-cover rounded-[32px]"
+                />
+              </div>
             </motion.div>
 
             {/* Floating Stats Badges - School Life themed */}

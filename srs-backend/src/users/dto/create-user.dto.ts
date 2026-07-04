@@ -62,21 +62,21 @@ export class CreateTeacherDto extends CreateUserDto {
   @IsString()
   stream?: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
-  subjectCode?: string;
+  subjectCode: string;
 
   @IsOptional()
   @IsString()
   grade?: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
-  classes?: string;
+  classes: string;
 
-  @IsOptional()
+  @IsNotEmpty()
   @IsString()
-  background?: string;
+  background: string;
 
   @IsOptional()
   @IsString()

@@ -7,12 +7,23 @@ const streamifier = require('streamifier');
 export class CloudinaryService {
   constructor(@Inject('CLOUDINARY') private cloudinaryProvider: any) {}
 
-  uploadFile(file: Express.Multer.File): Promise<CloudinaryResponse> {
+  private createDataUrlFallback(file: Express.Multer.File): { secure_url: string } {
+    const mimeType = file.mimetype || 'application/octet-stream';
+    const base64 = Buffer.from(file.buffer || []).toString('base64');
+    return {
+      secure_url: `data:${mimeType};base64,${base64}`,
+    };
+  }
+
+  uploadFile(file: Express.Multer.File): Promise<CloudinaryResponse | { secure_url: string }> {
     const config = cloudinary.config();
     console.log('Cloudinary Config Check - Cloud Name:', config.cloud_name);
 
-    if (!config.cloud_name) {
-      console.error('Cloudinary is NOT configured! Check CloudinaryProvider.');
+    if (!config.cloud_name || !config.api_key || !config.api_secret) {
+      console.warn(
+        'Cloudinary is not configured. Falling back to a data URL for this upload.',
+      );
+      return Promise.resolve(this.createDataUrlFallback(file));
     }
 
     console.log(
@@ -23,18 +34,20 @@ export class CloudinaryService {
       console.error(
         'CloudinaryService: No file buffer found! Check multer configuration.',
       );
-      return Promise.reject(new Error('No file buffer found'));
+      return Promise.resolve(this.createDataUrlFallback(file));
     }
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       const upload = cloudinary.uploader.upload_stream((error, result) => {
         if (error) {
           console.error('Cloudinary Upload Stream Error:', error);
-          return reject(error);
+          resolve(this.createDataUrlFallback(file));
+          return;
         }
         if (!result) {
           console.error('Cloudinary Upload Error: No result returned');
-          return reject(new Error('Cloudinary upload failed'));
+          resolve(this.createDataUrlFallback(file));
+          return;
         }
         console.log('Cloudinary Upload Success:', result.secure_url);
         resolve(result);
@@ -44,7 +57,7 @@ export class CloudinaryService {
         streamifier.createReadStream(file.buffer).pipe(upload);
       } catch (err) {
         console.error('Streamifier/Pipe Error:', err);
-        reject(err);
+        resolve(this.createDataUrlFallback(file));
       }
     });
   }

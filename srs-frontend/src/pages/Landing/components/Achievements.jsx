@@ -63,7 +63,7 @@ export default function Achievements() {
   };
 
   return (
-    <section id="achievements" className="py-24 bg-white relative overflow-hidden">
+    <section id="achievements" className="py-32 bg-white relative overflow-hidden font-sans">
       {/* Curved separator top */}
       <div className="absolute top-0 left-0 w-full overflow-hidden leading-none">
         <svg className="relative block w-full h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -74,19 +74,20 @@ export default function Achievements() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
-          className="text-center mb-20"
+          className="text-center mb-20 max-w-3xl mx-auto"
           initial={{ opacity: 0, y: -40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <div className="inline-block px-6 py-2 bg-accent-400/10 rounded-full mb-6">
-            <span className="text-primary-500 font-semibold uppercase tracking-wider text-sm">Our Journey</span>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="w-10 h-[2px] bg-accent-500"></div>
+            <span className="text-sm font-bold tracking-widest text-primary-600 uppercase">OUR JOURNEY</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-primary-500 mb-4">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
             Achievements & Milestones
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600">
             Years of excellence and remarkable accomplishments
           </p>
         </motion.div>
@@ -94,10 +95,10 @@ export default function Achievements() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-1 bg-primary-500/20 rounded-full hidden md:block"></div>
+          <div className="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-1 bg-primary-600/20 rounded-full hidden md:block"></div>
 
           <motion.div
-            className="space-y-12"
+            className="space-y-16"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
@@ -114,25 +115,25 @@ export default function Achievements() {
                   variants={itemVariants}
                 >
                   {/* Year Badge */}
-                  <div className="relative z-10 w-20 h-20 bg-accent-400 rounded-full flex items-center justify-center shadow-lg flex-shrink-0">
-                    <div className="text-2xl font-bold text-primary-500">{achievement.year}</div>
+                  <div className="relative z-10 w-20 h-20 bg-accent-500 rounded-full flex items-center justify-center shadow-lg flex-shrink-0">
+                    <div className="text-2xl font-extrabold text-primary-900">{achievement.year}</div>
                   </div>
 
                   {/* Content Card */}
                   <div className={`flex-1 ${isEven ? 'md:text-right' : 'md:text-left'}`}>
                     <motion.div
-                      className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-glass border border-gray-100 max-w-xl"
+                      className="bg-warm/50 backdrop-blur-sm p-8 rounded-2xl shadow-sm border border-gray-100 max-w-xl"
                       whileHover={{ scale: 1.02, y: -5 }}
                     >
                       <div className={`flex items-start gap-4 ${isEven ? 'md:flex-row-reverse' : ''}`}>
-                        <div className="w-12 h-12 bg-primary-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                          <Icon size={24} className="text-primary-500" />
+                        <div className="w-12 h-12 bg-primary-600/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                          <Icon size={24} className="text-primary-600" />
                         </div>
                         <div>
-                          <h3 className="text-2xl font-bold text-primary-500 mb-3">
+                          <h3 className="text-2xl font-bold text-gray-900 mb-3">
                             {achievement.title}
                           </h3>
-                          <p className="text-gray-600">
+                          <p className="text-gray-600 leading-relaxed">
                             {achievement.description}
                           </p>
                         </div>

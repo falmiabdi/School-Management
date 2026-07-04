@@ -46,17 +46,17 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-primary-500 text-white py-20">
+    <footer className="bg-primary-900 text-white py-20 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-16">
           {/* Brand */}
           <div className="lg:col-span-1">
             <motion.div 
               className="flex items-center gap-3 mb-6"
               whileHover={{ scale: 1.05 }}
             >
-              <div className="w-12 h-12 bg-accent-400 rounded-xl flex items-center justify-center text-primary-500 font-bold text-xl">
+              <div className="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">
                 J
               </div>
               <div>
@@ -64,7 +64,7 @@ export default function Footer() {
                 <p className="text-sm text-white/70">High School</p>
               </div>
             </motion.div>
-            <p className="text-white/70 mb-6 leading-relaxed">
+            <p className="text-white/70 mb-6 leading-relaxed font-medium">
               Building tomorrow's leaders through knowledge, character, and innovation since 2006.
             </p>
             <div className="flex gap-3">
@@ -73,7 +73,7 @@ export default function Footer() {
                 return (
                   <motion.button
                     key={idx}
-                    className="p-3 bg-white/10 hover:bg-accent-400 rounded-xl transition-all"
+                    className="p-3 bg-white/5 hover:bg-primary-600 rounded-xl transition-all border border-white/10"
                     whileHover={{ scale: 1.15, rotate: 5 }}
                     aria-label={social.label}
                   >
@@ -87,7 +87,7 @@ export default function Footer() {
           {/* Footer Links */}
           {footerSections.map((section, idx) => (
             <div key={idx}>
-              <h4 className="font-bold mb-6 text-accent-400 text-lg">{section.title}</h4>
+              <h4 className="font-bold mb-6 text-accent-500 text-lg">{section.title}</h4>
               <ul className="space-y-3">
                 {section.links.map((link, linkIdx) => {
                   const Icon = link.icon;
@@ -95,7 +95,7 @@ export default function Footer() {
                     <li key={linkIdx}>
                       <a
                         href={link.href}
-                        className="text-white/70 hover:text-accent-400 transition-colors text-sm flex items-center gap-2"
+                        className="text-white/70 hover:text-accent-500 transition-colors text-sm font-medium flex items-center gap-2"
                       >
                         {Icon && <Icon size={16} />}
                         {link.name}
@@ -113,7 +113,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div>
               <h4 className="font-bold text-lg mb-2">Subscribe to Our Newsletter</h4>
-              <p className="text-white/70 text-sm">
+              <p className="text-white/70 text-sm font-medium">
                 Get updates about admissions, events, and news from our school community.
               </p>
             </div>
@@ -121,10 +121,10 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="Enter your email address"
-                className="flex-1 px-6 py-4 rounded-xl text-primary-500 focus:outline-none text-base"
+                className="flex-1 px-6 py-4 rounded-xl text-gray-900 focus:outline-none font-medium"
               />
               <motion.button
-                className="px-8 py-4 bg-accent-400 text-primary-500 font-bold rounded-xl hover:bg-accent-300 transition-all"
+                className="px-8 py-4 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 transition-all border border-primary-500/20"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -136,14 +136,14 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-white/70">
-          <p>
+          <p className="font-medium">
             &copy; {currentYear} Jireen Jimma High School. All rights reserved.
           </p>
           <div className="flex gap-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-accent-400 transition-colors">
+            <a href="#" className="hover:text-accent-500 transition-colors font-medium">
               Privacy Policy
             </a>
-            <a href="#" className="hover:text-accent-400 transition-colors">
+            <a href="#" className="hover:text-accent-500 transition-colors font-medium">
               Terms of Service
             </a>
           </div>

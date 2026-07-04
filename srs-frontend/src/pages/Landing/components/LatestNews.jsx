@@ -74,7 +74,7 @@ export default function LatestNews() {
   };
 
   return (
-    <section id="news" className="py-24 bg-gradient-warm relative overflow-hidden">
+    <section id="news" className="py-32 bg-[#FAF9F6] font-sans relative overflow-hidden">
       {/* Curved separator top */}
       <div className="absolute top-0 left-0 w-full overflow-hidden leading-none">
         <svg className="relative block w-full h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -85,19 +85,20 @@ export default function LatestNews() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
-          className="text-center mb-20"
+          className="text-center mb-20 max-w-3xl mx-auto"
           initial={{ opacity: 0, y: -40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <div className="inline-block px-6 py-2 bg-primary-500/10 rounded-full mb-6">
-            <span className="text-primary-500 font-semibold uppercase tracking-wider text-sm">Latest Updates</span>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="w-10 h-[2px] bg-accent-500"></div>
+            <span className="text-sm font-bold tracking-widest text-primary-600 uppercase">LATEST UPDATES</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-primary-500 mb-4">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">
             News & Announcements
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600">
             Stay updated with the latest happenings at our school
           </p>
         </motion.div>
@@ -115,7 +116,7 @@ export default function LatestNews() {
             return (
               <motion.div
                 key={idx}
-                className="group bg-white rounded-2xl overflow-hidden shadow-glass hover:shadow-glass-lg transition-all duration-300 border border-gray-100 flex flex-col h-full"
+                className="group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col h-full"
                 variants={itemVariants}
                 whileHover={{ y: -10, scale: 1.02 }}
               >
@@ -124,25 +125,25 @@ export default function LatestNews() {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary-500/30 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary-900/30 to-transparent"></div>
                 </div>
 
                 {/* Content */}
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-8 h-8 bg-accent-400/10 rounded-lg flex items-center justify-center">
-                      <Icon size={16} className="text-accent-400" />
+                    <div className="w-8 h-8 bg-accent-50 text-accent-600 rounded-lg flex items-center justify-center">
+                      <Icon size={16} />
                     </div>
-                    <span className="text-sm font-semibold text-accent-400 uppercase">{item.category}</span>
+                    <span className="text-xs font-bold text-accent-600 uppercase tracking-wider">{item.category}</span>
                   </div>
                   
-                  <h3 className="text-lg font-bold text-primary-500 mb-3 line-clamp-2 group-hover:text-accent-400 transition-colors">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-primary-600 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-4 flex-1 line-clamp-3">
+                  <p className="text-gray-600 text-sm leading-relaxed mb-4 flex-1 line-clamp-3 font-medium">
                     {item.description}
                   </p>
 
@@ -159,12 +160,9 @@ export default function LatestNews() {
                   </div>
 
                   {/* Read More */}
-                  <motion.button
-                    className="mt-4 flex items-center gap-2 text-accent-400 font-semibold text-sm hover:text-accent-300 transition-colors"
-                    whileHover={{ x: 5 }}
-                  >
+                  <div className="mt-4 flex items-center gap-2 text-primary-600 font-bold text-sm opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all">
                     Read More <ArrowRight size={16} />
-                  </motion.button>
+                  </div>
                 </div>
               </motion.div>
             );

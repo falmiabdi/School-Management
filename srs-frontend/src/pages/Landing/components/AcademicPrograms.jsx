@@ -5,8 +5,10 @@ import kgStudents from '../../../assets/Kg Students.webp';
 import studentGirl from '../../../assets/student girl.jpg';
 import geneiesStudent from '../../../assets/geneies student.jpg';
 import graduator from '../../../assets/graduator.jpg';
-import heroImage from '../../../assets/hero.png';
 import classroomImage from '../../../assets/image teacher teach.jpg';
+
+const heroVideo =
+  'https://res.cloudinary.com/drdkujv3t/video/upload/v1783099685/Hailuo_Video_Animate_this_exact_image_witho_529495838842744832_cohmba.mp4';
 
 export default function AcademicPrograms() {
   const [activeTab, setActiveTab] = useState('all');
@@ -53,7 +55,7 @@ export default function AcademicPrograms() {
       level: 'Grades 9-12',
       icon: Milestone,
       description: 'Advanced studies with dedicated streams (Natural Science & Social Science) designed to prepare students for national entrance examinations.',
-      image: heroImage,
+      video: heroVideo,
     },
     {
       id: 5,
@@ -134,11 +136,22 @@ export default function AcademicPrograms() {
                 >
                   {/* Image and Level Badge */}
                   <div className="h-56 relative overflow-hidden">
-                    <img 
-                      src={program.image} 
-                      alt={program.name} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                    {program.video ? (
+                      <video
+                        src={program.video}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <img 
+                        src={program.image} 
+                        alt={program.name} 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
                     <div className="absolute top-4 left-4 bg-primary-600 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg shadow-sm border border-primary-500">
                       {program.level}
                     </div>

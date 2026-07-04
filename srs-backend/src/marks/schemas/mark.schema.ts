@@ -22,7 +22,6 @@ export class Mark {
 }
 
 export const MarkModel = SchemaFactory.createForClass(Mark);
-
 // Compound index to ensure one record per student per teacher/subject
 MarkModel.index(
   { studentId: 1, teacherId: 1, subjectCode: 1 },

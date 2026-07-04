@@ -68,7 +68,12 @@ export class AuthService {
       if (registerDto.role === 'student') {
         return this.usersService.createStudent(registerDto);
       } else if (registerDto.role === 'teacher') {
-        return this.usersService.createTeacher(registerDto);
+        return this.usersService.createTeacher({
+          ...registerDto,
+          subjectCode: registerDto.subjectCode || '',
+          classes: registerDto.classes || '',
+          background: registerDto.background || '',
+        });
       } else if (registerDto.role === 'director') {
         return this.usersService.createDirector(registerDto);
       }

@@ -1,5 +1,6 @@
 import {
   Controller,
+  Get,
   Post,
   Body,
   HttpCode,
@@ -25,6 +26,14 @@ export class AuthController {
   @Post('register')
   register(@Body() registerDto: RegisterDto) {
     return this.authService.register(registerDto);
+  }
+
+  @Get('register')
+  getRegisterInfo() {
+    return {
+      message: 'Please use POST /api/auth/register to submit registration data',
+      requiredFields: ['fullname', 'username', 'password', 'email', 'role'],
+    };
   }
 
   @UseGuards(JwtAuthGuard)

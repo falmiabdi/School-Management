@@ -95,7 +95,10 @@ export default function Login() {
                 <GraduationCap size={32} />
               </div>
               <h2 className="text-3xl font-bold text-gray-900 mb-3">Sign in to your account</h2>
-              <p className="text-gray-500 font-medium">Please enter your credentials to continue.</p>
+              <p className="text-gray-500 font-medium mb-4">Please enter your credentials to continue.</p>
+              <Link to="/#home" className="text-sm font-bold text-primary-600 hover:text-primary-800 transition-colors">
+                ← Back to hero section
+              </Link>
             </div>
             
             {success && (

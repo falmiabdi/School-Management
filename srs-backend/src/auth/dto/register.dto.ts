@@ -11,58 +11,58 @@ import {
 export class RegisterDto {
   @IsString()
   @IsNotEmpty()
-  fullname: string;
+  fullname!: string;
 
   @IsString()
   @IsNotEmpty()
   @Matches(/^[a-zA-Z0-9_]+$/)
-  username: string;
+  username!: string;
 
   @IsString()
   @IsNotEmpty()
   @Matches(/^.{8,}$/)
-  password: string;
+  password!: string;
 
   @IsEmail()
   @IsNotEmpty()
-  email: string;
+  email!: string;
 
   @IsEnum(['student', 'teacher', 'director'])
   @IsNotEmpty()
-  role: 'student' | 'teacher' | 'director';
+  role!: 'student' | 'teacher' | 'director';
 
   @ValidateIf((o) => o.role === 'student')
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   phone?: string;
 
   @ValidateIf((o) => o.role === 'student')
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   stream?: string;
 
   @ValidateIf((o) => o.role === 'student')
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   grade?: string;
 
   @ValidateIf((o) => o.role === 'student')
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   class?: string;
 
   @ValidateIf((o) => o.role === 'teacher')
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   subjectCode?: string;
 
   @ValidateIf((o) => o.role === 'teacher')
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   classes?: string;
 
   @ValidateIf((o) => o.role === 'teacher')
-  @IsNotEmpty()
+  @IsOptional()
   @IsString()
   background?: string;
 

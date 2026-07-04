@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 export default function CTA() {
   return (
-    <section id="cta" className="py-24 bg-gradient-premium relative overflow-hidden">
+    <section id="cta" className="py-32 bg-primary-600 relative overflow-hidden font-sans">
       {/* Curved separator top */}
       <div className="absolute top-0 left-0 w-full overflow-hidden leading-none">
         <svg className="relative block w-full h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -38,7 +38,7 @@ export default function CTA() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <motion.h2
-          className="text-4xl md:text-5xl font-bold text-white mb-6"
+          className="text-4xl md:text-5xl font-extrabold text-white mb-6"
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -48,7 +48,7 @@ export default function CTA() {
         </motion.h2>
 
         <motion.p
-          className="text-xl text-white/90 mb-12 max-w-2xl mx-auto"
+          className="text-xl text-white/90 mb-12 max-w-2xl mx-auto font-medium"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
@@ -66,7 +66,7 @@ export default function CTA() {
           viewport={{ once: true }}
         >
           <motion.button
-            className="px-10 py-4 bg-accent-400 text-primary-500 font-bold rounded-xl hover:bg-accent-300 transition-all shadow-2xl flex items-center justify-center gap-3"
+            className="inline-flex items-center justify-center gap-3 px-10 py-4 bg-accent-500 text-primary-900 font-bold rounded-xl hover:bg-accent-400 transition-all shadow-2xl"
             whileHover={{ scale: 1.05, boxShadow: "0 25px 50px rgba(244, 180, 0, 0.4)" }}
             whileTap={{ scale: 0.95 }}
           >
@@ -74,7 +74,7 @@ export default function CTA() {
             <ArrowRight size={20} />
           </motion.button>
           <motion.button
-            className="px-10 py-4 border-2 border-white text-white font-bold rounded-xl hover:bg-white/10 transition-all backdrop-blur-sm"
+            className="inline-flex items-center justify-center gap-3 px-10 py-4 border-2 border-white text-white font-bold rounded-xl hover:bg-white/10 transition-all backdrop-blur-sm"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

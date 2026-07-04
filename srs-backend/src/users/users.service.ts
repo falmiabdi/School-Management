@@ -135,13 +135,13 @@ export class UsersService {
       fullname: createTeacherDto.fullname,
       username: createTeacherDto.username,
       email: createTeacherDto.email,
-      phone: createTeacherDto.phone,
-      stream: createTeacherDto.stream,
-      subjectCode: createTeacherDto.subjectCode,
-      grade: createTeacherDto.grade,
+      phone: createTeacherDto.phone || '',
+      stream: createTeacherDto.stream || '',
+      subjectCode: createTeacherDto.subjectCode || '',
+      grade: createTeacherDto.grade || '',
       classes: classesArray,
-      background: createTeacherDto.background,
-      photo: createTeacherDto.photo,
+      background: createTeacherDto.background || '',
+      photo: createTeacherDto.photo || '',
     });
     return teacher.save();
   }
