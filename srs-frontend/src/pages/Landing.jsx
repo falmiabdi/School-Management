@@ -1,146 +1,175 @@
 import { Link } from 'react-router-dom';
-import { GraduationCap, Book, Shield, Zap, Mail, Phone, MapPin, ChevronRight, Users, Award } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  ChartNoAxesCombined,
+  GraduationCap,
+  MessageSquare,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import './Landing.css';
 
 export default function Landing() {
+  const bgVideo =
+    'https://res.cloudinary.com/drdkujv3t/video/upload/v1783099685/Hailuo_Video_Animate_this_exact_image_witho_529495838842744832_cohmba.mp4';
+
   return (
-    <div className="landing-wrapper">
-      {/* Navigation */}
-      <nav className="landing-nav animate-fade-in">
-        <div className="landing-logo">
-          <GraduationCap size={32} />
-          <span>JIREN HIGH</span>
+    <div className="edu-page">
+      <div className="edu-video-wrap" aria-hidden="true">
+        <video className="edu-video" autoPlay muted loop playsInline preload="auto">
+          <source src={bgVideo} type="video/mp4" />
+        </video>
+      </div>
+
+      <div className="edu-overlay" />
+
+      <nav className="edu-nav animate-fade-in">
+        <div className="edu-logo">
+          <GraduationCap size={28} />
+          <span>JIREN HIGH SRS</span>
         </div>
-        <div className="landing-nav-links">
-          <a href="#about">About</a>
-          <a href="#features">Features</a>
-          <a href="#contact">Contact</a>
-          <Link to="/login" className="btn-enter">System Login <ChevronRight size={18} /></Link>
+        <div className="edu-nav-links">
+          <a href="#programs">Programs</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#stats">Impact</a>
+          <Link to="/login" className="edu-login-link">
+            Login
+          </Link>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <header className="hero-section">
-        <div className="hero-content animate-slide-up">
-          <span className="hero-badge">Excellence in Education</span>
-          <h1>JIREN SECONDARY HIGH SCHOOL – JIMMA</h1>
-          <p>Empowering the next generation of Ethiopian leaders with world-class education and modern digital management systems.</p>
-          <div className="hero-btns">
-            <Link to="/login" className="btn btn-primary btn-lg">Access Portal</Link>
-            <a href="#about" className="btn btn-secondary btn-lg">Learn More</a>
-          </div>
-        </div>
-        <div className="hero-visual animate-fade-in">
-           <div className="hero-circle"></div>
-           <div className="hero-card">
-              <div className="card-inner">
-                <Award size={40} color="var(--secondary)" />
-                <h3>Nurturing Talent</h3>
-                <p>Developing skills for a brighter future in Jimma.</p>
+      <main className="edu-main">
+        <header className="edu-hero">
+          <div className="edu-hero-copy animate-fade-in">
+            <p className="edu-kicker">Excellence In Education</p>
+            <h1>Jiren Secondary High School - Jimma</h1>
+            <p className="edu-subtitle">
+              Empowering the next generation of Ethiopian leaders with world-class education and modern digital school management.
+            </p>
+            <div className="edu-actions">
+              <Link to="/register" className="edu-btn edu-btn-primary">
+                Start Registration <ArrowRight size={16} />
+              </Link>
+              <Link to="/login" className="edu-btn edu-btn-ghost">
+                Enter Portal
+              </Link>
+            </div>
+            <div className="edu-mini-stats">
+              <div>
+                <strong>2000+</strong>
+                <span>Students</span>
               </div>
-           </div>
-        </div>
-      </header>
+              <div>
+                <strong>80+</strong>
+                <span>Expert Teachers</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Digital Ready</span>
+              </div>
+            </div>
+          </div>
 
-      {/* Stats Section */}
-      <section className="stats-section">
-         <div className="stat-item">
-            <h2>2000+</h2>
-            <p>Students</p>
-         </div>
-         <div className="stat-item">
-            <h2>80+</h2>
-            <p>Expert Teachers</p>
-         </div>
-         <div className="stat-item">
+          <div className="edu-hero-card animate-fade-in" style={{ animationDelay: '0.1s' }}>
+            <div className="edu-hero-media">
+              <video
+                className="edu-hero-media-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+              >
+                <source src={bgVideo} type="video/mp4" />
+              </video>
+            </div>
+            <p className="edu-card-title">Why Families Trust Jiren</p>
+            <ul>
+              <li>
+                <ShieldCheck size={18} />
+                Secure student data with role-based access
+              </li>
+              <li>
+                <ChartNoAxesCombined size={18} />
+                Real-time attendance, marks, and progress insights
+              </li>
+              <li>
+                <MessageSquare size={18} />
+                Unified communication for students, teachers, and directors
+              </li>
+              <li>
+                <BookOpen size={18} />
+                Curriculum resources available anytime
+              </li>
+            </ul>
+            <Link to="/login" className="edu-inline-link">
+              Open Dashboard <ArrowRight size={14} />
+            </Link>
+          </div>
+        </header>
+
+        <section id="benefits" className="edu-benefits">
+          <article>
+            <Users size={22} />
+            <h3>Unified School Workflow</h3>
+            <p>Admissions, communication, grading, and reporting in one consistent system.</p>
+          </article>
+          <article>
+            <BookOpen size={22} />
+            <h3>Academic Clarity</h3>
+            <p>Track performance trends and help learners improve with timely support.</p>
+          </article>
+          <article>
+            <ShieldCheck size={22} />
+            <h3>Reliable by Design</h3>
+            <p>Built with secure validation, authentication, and data protection standards.</p>
+          </article>
+        </section>
+
+        <section id="stats" className="edu-impact">
+          <div>
+            <h2>30+</h2>
+            <p>Professional Instructors</p>
+          </div>
+          <div>
+            <h2>6K+</h2>
+            <p>Students Served</p>
+          </div>
+          <div>
             <h2>Grades 9-12</h2>
             <p>Academic Range</p>
-         </div>
-         <div className="stat-item">
+          </div>
+          <div>
             <h2>100%</h2>
-            <p>Digital Ready</p>
-         </div>
-      </section>
+            <p>Digital Readiness</p>
+          </div>
+        </section>
 
-      {/* Features */}
-      <section id="features" className="features-section">
-        <div className="section-header">
-          <h2>Modern School Management</h2>
-          <p>Our integrated digital system streamlines every aspect of the academic journey.</p>
-        </div>
-        <div className="features-grid-landing">
-          <div className="feature-card-landing">
-            <Shield size={40} />
-            <h3>Secure Data</h3>
-            <p>All student and teacher records are encrypted and securely stored.</p>
-          </div>
-          <div className="feature-card-landing">
-            <Zap size={40} />
-            <h3>Real-time Updates</h3>
-            <p>Instant access to grades, attendance, and school announcements.</p>
-          </div>
-          <div className="feature-card-landing">
-            <Book size={40} />
-            <h3>Resource Center</h3>
-            <p>Teachers can upload digital learning materials for students to access anytime.</p>
-          </div>
-          <div className="feature-card-landing">
-            <Users size={40} />
-            <h3>Unified Messaging</h3>
-            <p>Direct communication channel between students, teachers, and administration.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="about-section">
-         <div className="about-text">
-            <h2>About Jiren Secondary</h2>
-            <p>Located in the heart of Jimma, Jiren Secondary High School has a long history of academic excellence. We believe in providing a holistic education that combines traditional values with modern technology.</p>
-            <p>Our new digital registration system (SRS) is part of our commitment to transparency and efficiency in school administration.</p>
-         </div>
-         <div className="about-visual">
-            <div className="img-placeholder">
-               {/* In a real scenario, we'd use a high-quality photo of the school */}
-               <GraduationCap size={120} opacity={0.1} />
+        <section id="programs" className="edu-programs">
+          <h2>About Jiren Secondary</h2>
+          <p>Located in the heart of Jimma, Jiren Secondary High School combines strong academic values with modern digital management.</p>
+          <div className="edu-program-grid">
+            <div>
+              <h4>Student Portal</h4>
+              <p>View timetable, marks, announcements, and learning resources from one place.</p>
             </div>
-         </div>
-      </section>
-
-      {/* Location & Contact */}
-      <section id="contact" className="contact-section">
-        <div className="contact-grid">
-          <div className="contact-info-landing">
-             <h2>Get in Touch</h2>
-             <div className="info-item">
-                <MapPin size={24} />
-                <p>Jiren, Jimma, Oromia Region, Ethiopia</p>
-             </div>
-             <div className="info-item">
-                <Phone size={24} />
-                <p>+251 47 111 0000</p>
-             </div>
-             <div className="info-item">
-                <Mail size={24} />
-                <p>info@jirenhigh.edu.et</p>
-             </div>
+            <div>
+              <h4>Teacher Workspace</h4>
+              <p>Manage attendance, marks, class data, and digital content delivery.</p>
+            </div>
+            <div>
+              <h4>Director Dashboard</h4>
+              <p>Oversee users, subjects, announcements, and complete school reporting.</p>
+            </div>
           </div>
-          <div className="map-container">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15848.4556487802!2d36.8286!3d7.6732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17ad0234a9466333%3A0x63359d95f850e9f8!2sJimma%2C%20Ethiopia!5e0!3m2!1sen!2sus!4v1714650000000!5m2!1sen!2sus" 
-              width="100%" 
-              height="400" 
-              style={{ border: 0, borderRadius: '20px' }} 
-              allowFullScreen="" 
-              loading="lazy"
-            ></iframe>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="landing-footer">
-        <p>&copy; 2026 Jiren Secondary High School Management System. All Rights Reserved.</p>
-      </footer>
+        <footer className="edu-footer">
+          <p>Jiren Secondary High School Management System</p>
+          <span>Production-ready design template adaptable for other schools.</span>
+        </footer>
+      </main>
     </div>
   );
 }

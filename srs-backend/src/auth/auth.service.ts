@@ -1,4 +1,11 @@
-import { Injectable, UnauthorizedException, BadRequestException, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  UnauthorizedException,
+  BadRequestException,
+  Logger,
+  ConflictException,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { ConfigService } from '@nestjs/config';
@@ -31,12 +38,14 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
     const payload = { username: user.username, sub: user._id, role: user.role };
-    
+
     const access_token = this.jwtService.sign(payload);
     const refresh_token = this.jwtService.sign(
       { ...payload, tokenType: 'refresh' },
       {
-        secret: this.configService.get<string>('JWT_REFRESH_SECRET') || 'refresh-secret',
+        secret:
+          this.configService.get<string>('JWT_REFRESH_SECRET') ||
+          'refresh-secret',
         expiresIn: this.configService.get<string>('JWT_REFRESH_EXPIRY') || '7d',
       } as any,
     );
@@ -49,20 +58,54 @@ export class AuthService {
       user: {
         username: user.username,
         role: user.role,
-        fullname: user.fullname
-      }
+        fullname: user.fullname,
+      },
     };
   }
 
   async register(registerDto: RegisterDto) {
-    if (registerDto.role === 'student') {
-      return this.usersService.createStudent(registerDto as any);
-    } else if (registerDto.role === 'teacher') {
-      return this.usersService.createTeacher(registerDto as any);
-    } else if (registerDto.role === 'director') {
-      return this.usersService.createDirector(registerDto as any);
+    try {
+      if (registerDto.role === 'student') {
+        return this.usersService.createStudent(registerDto);
+      } else if (registerDto.role === 'teacher') {
+        return this.usersService.createTeacher(registerDto);
+      } else if (registerDto.role === 'director') {
+        return this.usersService.createDirector(registerDto);
+      }
+      throw new BadRequestException('Invalid role');
+    } catch (error: any) {
+      this.logger.error(
+        `Register failed for username=${registerDto.username}`,
+        typeof error === 'object'
+          ? JSON.stringify(error, Object.getOwnPropertyNames(error))
+          : error?.stack || error,
+      );
+
+      if (
+        error instanceof BadRequestException ||
+        error instanceof ConflictException
+      ) {
+        throw error;
+      }
+
+      if (error?.name === 'ValidationError') {
+        const details = Object.values(error.errors || {})
+          .map((e: any) => e?.message)
+          .filter(Boolean)
+          .join(', ');
+        throw new BadRequestException(
+          details || 'Registration payload is invalid',
+        );
+      }
+
+      if (error?.code === 11000) {
+        throw new ConflictException('Username or email already exists');
+      }
+
+      throw new InternalServerErrorException(
+        error?.message || 'Registration failed',
+      );
     }
-    throw new BadRequestException('Invalid role');
   }
 
   async logout(userId: string) {
@@ -73,7 +116,9 @@ export class AuthService {
   async refreshToken(refresh_token: string) {
     try {
       const payload = this.jwtService.verify(refresh_token, {
-        secret: this.configService.get<string>('JWT_REFRESH_SECRET') || 'refresh-secret',
+        secret:
+          this.configService.get<string>('JWT_REFRESH_SECRET') ||
+          'refresh-secret',
       });
 
       if (payload.tokenType !== 'refresh') {
@@ -90,7 +135,11 @@ export class AuthService {
         throw new UnauthorizedException('Refresh token expired or invalid');
       }
 
-      const newPayload = { username: user.username, sub: user._id, role: user.role };
+      const newPayload = {
+        username: user.username,
+        sub: user._id,
+        role: user.role,
+      };
       const access_token = this.jwtService.sign(newPayload);
 
       return { access_token };

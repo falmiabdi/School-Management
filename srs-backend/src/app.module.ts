@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { existsSync } from 'fs';
+import { resolve } from 'path';
 import { DatabaseModule } from './database/mongoose-connection.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
@@ -11,9 +13,21 @@ import { TimetableModule } from './timetable/timetable.module';
 import { FilesModule } from './files/files.module';
 import { MessagesModule } from './messages/messages.module';
 
+const envFilePathCandidates = [
+  resolve(process.cwd(), '.env'),
+  resolve(process.cwd(), 'srs-backend', '.env'),
+];
+
+const envFilePaths = envFilePathCandidates.filter((filePath) =>
+  existsSync(filePath),
+);
+
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env' }),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: envFilePaths,
+    }),
     DatabaseModule,
     AuthModule,
     UsersModule,

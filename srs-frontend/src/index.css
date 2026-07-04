@@ -1,48 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  /* ===== FULBEK BRAND — Green & Black ===== */
-  --brand-green: #22c55e;        /* vibrant logo green */
-  --brand-green-dark: #16a34a;   /* deeper green */
-  --brand-green-light: #4ade80;  /* glow / hover green */
-  --brand-black: #0a0f0a;        /* near-black brand bg */
-  --brand-black-2: #0d1411;      /* panel black */
+  /* ===== GREEN BRAND — Green & Gold ===== */
+  --brand-green: #1F5E3B;        /* Forest green */
+  --brand-green-dark: #1a4d30;   /* Deeper green */
+  --brand-green-light: #419877;  /* glow / hover green */
+  --brand-black: #081a10;        /* near-black brand bg */
+  --brand-black-2: #0f2b1b;      /* panel black */
 
-  --primary: #0a0f0a;
-  --primary-glow: rgba(34, 197, 94, 0.35);
-  --secondary: #22c55e; /* Green accent */
-  --accent-gradient: linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #4ade80 100%);
-  --success: #22c55e;
+  --primary: #1F5E3B;
+  --primary-glow: rgba(31, 94, 59, 0.35);
+  --secondary: #f4b400; /* Gold accent */
+  --accent-gradient: linear-gradient(135deg, #1a4d30 0%, #1F5E3B 50%, #419877 100%);
+  --success: #10b981;
   --danger: #ef4444;
-  --warning: #f59e0b;
-  --dark: #0a0f0a;
+  --warning: #f4b400;
+  --dark: #081a10;
   --darker: #020503;
-  --light: #f4faf6;            /* very light green-tinted background */
+  --light: #FAF9F6;            /* Warm White */
   --gray: #64748b;
   --card-bg: #ffffff;
-  --text-main: #0f1f16;
+  --text-main: #081a10;
   --text-muted: #5b6b62;
   --border: #d8e8de;
-  --heavy-border: #0a0f0a;
+  --heavy-border: #081a10;
 
   --font-serif: 'Playfair Display', serif;
-  --font-sans: 'Outfit', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
 
-  --shadow-brutal: 6px 6px 0px rgba(10,15,10,1);
-  --shadow-glow: 0 0 0 1px rgba(34,197,94,0.4), 0 8px 30px -8px rgba(34,197,94,0.5);
-  --shadow-premium: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-brutal: 6px 6px 0px rgba(8,26,16,1);
+  --shadow-glow: 0 0 0 1px rgba(31,94,59,0.4), 0 8px 30px -8px rgba(31,94,59,0.5);
+  --shadow-premium: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --radius: 14px;
 }
 
 [data-theme="dark"] {
-  --card-bg: #0d1411;
-  --text-main: #ecfdf3;
+  --card-bg: #0f2b1b;
+  --text-main: #f4faf6;
   --text-muted: #8fa99a;
   --border: #1c2b22;
-  --heavy-border: #22c55e;
-  --light: #060a07;
-  --shadow-brutal: 6px 6px 0px rgba(34,197,94,0.25);
+  --heavy-border: #1F5E3B;
+  --light: #081a10;
+  --shadow-brutal: 6px 6px 0px rgba(31,94,59,0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* For fixed navbar */
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #FAF9F6;
+  color: var(--text-main);
 }
 
 * {
@@ -61,8 +77,8 @@ body {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 800;
   color: var(--text-main);
   margin-bottom: 0.5rem;
   letter-spacing: -0.025em;
@@ -352,5 +368,110 @@ h2 { font-size: 2.75rem; letter-spacing: -0.05em; }
 .info-value {
   font-weight: 700;
   color: var(--text-main);
+}
+
+/* Curved Section Separators */
+.curved-separator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.curved-separator svg {
+  display: block;
+  width: calc(100% + 2px);
+  height: 80px;
+}
+
+/* Glassmorphism Utilities */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(31, 94, 59, 0.1);
+}
+
+.glass-dark {
+  background: rgba(31, 94, 59, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Floating Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-30px) translateX(20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+/* Line Clamp Utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive Grid for Masonry */
+@media (min-width: 768px) {
+  .columns-2 {
+    columns: 2;
+  }
+  .columns-3 {
+    columns: 3;
+  }
+  .columns-4 {
+    columns: 4;
+    gap: 1.5rem;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #F4B400;
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--light);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-green);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-green-dark);
 }
 

@@ -1,4 +1,15 @@
-import { Controller, Post, Get, Param, UseInterceptors, UploadedFile, Body, Res, UseGuards, Query } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Param,
+  UseInterceptors,
+  UploadedFile,
+  Body,
+  Res,
+  UseGuards,
+  Query,
+} from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import * as multer from 'multer';
 import { diskStorage } from 'multer';
@@ -24,7 +35,7 @@ const storage = diskStorage({
 export class FilesController {
   constructor(
     @InjectModel(FileDoc.name) private fileModel: Model<FileDoc>,
-    private readonly cloudinaryService: CloudinaryService
+    private readonly cloudinaryService: CloudinaryService,
   ) {
     if (!fs.existsSync('./uploads')) {
       fs.mkdirSync('./uploads');
@@ -35,7 +46,13 @@ export class FilesController {
   @UseInterceptors(FileInterceptor('file', { storage }))
   async uploadFile(
     @UploadedFile() file: Express.Multer.File,
-    @Body() body: { title: string; subjectCode: string; grade: number; teacherId: string }
+    @Body()
+    body: {
+      title: string;
+      subjectCode: string;
+      grade: number;
+      teacherId: string;
+    },
   ) {
     const newFile = new this.fileModel({
       title: body.title,
@@ -44,13 +61,16 @@ export class FilesController {
       path: file.path,
       subjectCode: body.subjectCode,
       grade: body.grade,
-      teacherId: body.teacherId
+      teacherId: body.teacherId,
     });
     return newFile.save();
   }
 
   @Get()
-  async getFiles(@Query('grade') grade?: string, @Query('subjectCode') subjectCode?: string) {
+  async getFiles(
+    @Query('grade') grade?: string,
+    @Query('subjectCode') subjectCode?: string,
+  ) {
     const query: any = {};
     if (grade) query.grade = Number(grade);
     if (subjectCode) query.subjectCode = subjectCode;

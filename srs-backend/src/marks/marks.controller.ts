@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Param, UseGuards, Put } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  UseGuards,
+  Put,
+} from '@nestjs/common';
 import { MarksService } from './marks.service';
 import { CreateMarkSchemaDto } from './dto/create-markschema.dto';
 import { UpsertMarkDto } from './dto/upsert-mark.dto';

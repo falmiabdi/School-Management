@@ -1,4 +1,12 @@
-import { IsString, IsEmail, IsNotEmpty, IsOptional, IsEnum, Matches } from 'class-validator';
+import {
+  IsString,
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsEnum,
+  Matches,
+  ValidateIf,
+} from 'class-validator';
 
 export class RegisterDto {
   @IsString()
@@ -23,31 +31,38 @@ export class RegisterDto {
   @IsNotEmpty()
   role: 'student' | 'teacher' | 'director';
 
-  @IsOptional()
+  @ValidateIf((o) => o.role === 'student')
+  @IsNotEmpty()
   @IsString()
   phone?: string;
 
-  @IsOptional()
+  @ValidateIf((o) => o.role === 'student')
+  @IsNotEmpty()
   @IsString()
   stream?: string;
 
-  @IsOptional()
+  @ValidateIf((o) => o.role === 'student')
+  @IsNotEmpty()
   @IsString()
   grade?: string;
 
-  @IsOptional()
+  @ValidateIf((o) => o.role === 'student')
+  @IsNotEmpty()
   @IsString()
   class?: string;
 
-  @IsOptional()
+  @ValidateIf((o) => o.role === 'teacher')
+  @IsNotEmpty()
   @IsString()
   subjectCode?: string;
 
-  @IsOptional()
+  @ValidateIf((o) => o.role === 'teacher')
+  @IsNotEmpty()
   @IsString()
   classes?: string;
 
-  @IsOptional()
+  @ValidateIf((o) => o.role === 'teacher')
+  @IsNotEmpty()
   @IsString()
   background?: string;
 

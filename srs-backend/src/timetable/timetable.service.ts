@@ -19,11 +19,17 @@ export class TimetableService {
   }
 
   async findByClass(grade: number, className: string): Promise<Timetable[]> {
-    return this.timetableModel.find({ grade, class: className }).sort({ startTime: 1 }).exec();
+    return this.timetableModel
+      .find({ grade, class: className })
+      .sort({ startTime: 1 })
+      .exec();
   }
 
   async findByTeacher(teacherId: string): Promise<Timetable[]> {
-    return this.timetableModel.find({ teacherId }).sort({ dayOfWeek: 1, startTime: 1 }).exec();
+    return this.timetableModel
+      .find({ teacherId })
+      .sort({ dayOfWeek: 1, startTime: 1 })
+      .exec();
   }
 
   async delete(id: string): Promise<void> {

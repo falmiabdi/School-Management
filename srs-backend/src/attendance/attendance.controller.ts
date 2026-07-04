@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Param, UseGuards, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  UseGuards,
+  Query,
+} from '@nestjs/common';
 import { AttendanceService } from './attendance.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
@@ -13,7 +21,10 @@ export class AttendanceController {
   }
 
   @Get('teacher/:teacherId')
-  getByClassAndDate(@Param('teacherId') teacherId: string, @Query('date') date: string) {
+  getByClassAndDate(
+    @Param('teacherId') teacherId: string,
+    @Query('date') date: string,
+  ) {
     return this.attendanceService.getByClassAndDate(teacherId, date);
   }
 

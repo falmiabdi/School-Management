@@ -6,13 +6,17 @@ import { CreateSubjectDto } from './dto/create-subject.dto';
 
 @Injectable()
 export class SubjectsService {
-  constructor(@InjectModel(Subject.name) private subjectModel: Model<SubjectDocument>) {}
+  constructor(
+    @InjectModel(Subject.name) private subjectModel: Model<SubjectDocument>,
+  ) {}
 
   async create(createSubjectDto: CreateSubjectDto): Promise<Subject> {
     const { subjectName, grade, stream } = createSubjectDto;
 
     // Replication of the original PHP logic: Check for duplicates
-    const existing = await this.subjectModel.findOne({ subjectName, grade, stream }).exec();
+    const existing = await this.subjectModel
+      .findOne({ subjectName, grade, stream })
+      .exec();
     if (existing) {
       throw new BadRequestException('THIS SUBJECT HAS ALREADY BEEN ADDED!');
     }
@@ -20,8 +24,10 @@ export class SubjectsService {
     // Generate subject_code logic from PHP
     // $sql="SELECT MAX(subject_code) FROM subject WHERE subject_code LIKE '$grade%'";
     const regex = new RegExp(`^${grade}`);
-    const subjectsInGrade = await this.subjectModel.find({ subjectCode: regex }).exec();
-    
+    const subjectsInGrade = await this.subjectModel
+      .find({ subjectCode: regex })
+      .exec();
+
     let nextCode = '';
     if (subjectsInGrade.length === 0) {
       if (grade === 9) {
@@ -30,11 +36,15 @@ export class SubjectsService {
         nextCode = `${grade}00`;
       }
     } else {
-      const maxCode = Math.max(...subjectsInGrade.map(s => parseInt(s.subjectCode, 10)));
+      const maxCode = Math.max(
+        ...subjectsInGrade.map((s) => parseInt(s.subjectCode, 10)),
+      );
       if (maxCode < 10000) {
         nextCode = (maxCode + 1).toString();
       } else {
-        throw new BadRequestException('The database is full! (cannot add more subjects)');
+        throw new BadRequestException(
+          'The database is full! (cannot add more subjects)',
+        );
       }
     }
 
@@ -42,7 +52,7 @@ export class SubjectsService {
       subjectCode: nextCode,
       subjectName,
       grade,
-      stream: (grade === 11 || grade === 12) ? stream : '',
+      stream: grade === 11 || grade === 12 ? stream : '',
     });
 
     return createdSubject.save();

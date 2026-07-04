@@ -1,4 +1,8 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  BadRequestException,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as bcrypt from 'bcryptjs';
@@ -6,7 +10,11 @@ import { User, UserDocument } from './schemas/user.schema';
 import { Student, StudentDocument } from './schemas/student.schema';
 import { Teacher, TeacherDocument } from './schemas/teacher.schema';
 import { Director, DirectorDocument } from './schemas/director.schema';
-import { CreateStudentDto, CreateTeacherDto, CreateDirectorDto } from './dto/create-user.dto';
+import {
+  CreateStudentDto,
+  CreateTeacherDto,
+  CreateDirectorDto,
+} from './dto/create-user.dto';
 
 @Injectable()
 export class UsersService {
@@ -36,23 +44,36 @@ export class UsersService {
     throw new BadRequestException('Invalid role');
   }
 
-  private async generateNextId(model: Model<any>, idField: string, startFrom: number): Promise<string> {
+  private async generateNextId(
+    model: Model<any>,
+    idField: string,
+    startFrom: number,
+  ): Promise<string> {
     const docs = await model.find().select(idField).exec();
     if (!docs || docs.length === 0) {
       return startFrom.toString();
     }
-    const maxId = Math.max(...docs.map(d => parseInt(d[idField], 10)));
+    const maxId = Math.max(...docs.map((d) => parseInt(d[idField], 10)));
     return (maxId + 1).toString();
   }
 
   async createStudent(createStudentDto: CreateStudentDto) {
-    const existing = await this.userModel.findOne({ username: createStudentDto.username });
+    const existing = await this.userModel.findOne({
+      username: createStudentDto.username,
+    });
     if (existing) {
       throw new BadRequestException('Username is already taken!');
     }
 
-    const hashedPassword = await bcrypt.hash(createStudentDto.password || '12345678', 10);
-    const nextId = await this.generateNextId(this.studentModel, 'studentId', 1000);
+    const hashedPassword = await bcrypt.hash(
+      createStudentDto.password || '12345678',
+      10,
+    );
+    const nextId = await this.generateNextId(
+      this.studentModel,
+      'studentId',
+      1000,
+    );
 
     const user = new this.userModel({
       fullname: createStudentDto.fullname,
@@ -78,15 +99,27 @@ export class UsersService {
   }
 
   async createTeacher(createTeacherDto: CreateTeacherDto) {
-    const existing = await this.userModel.findOne({ username: createTeacherDto.username });
+    const existing = await this.userModel.findOne({
+      username: createTeacherDto.username,
+    });
     if (existing) {
       throw new BadRequestException('Username is already taken!');
     }
 
-    const hashedPassword = await bcrypt.hash(createTeacherDto.password || '12345678', 10);
-    const nextId = await this.generateNextId(this.teacherModel, 'teacherId', 100);
+    const hashedPassword = await bcrypt.hash(
+      createTeacherDto.password || '12345678',
+      10,
+    );
+    const nextId = await this.generateNextId(
+      this.teacherModel,
+      'teacherId',
+      100,
+    );
 
-    const classesArray = (createTeacherDto.classes || '').replace(/\s/g, '').split(',').filter(Boolean);
+    const classesArray = (createTeacherDto.classes || '')
+      .replace(/\s/g, '')
+      .split(',')
+      .filter(Boolean);
 
     const user = new this.userModel({
       fullname: createTeacherDto.fullname,
@@ -114,12 +147,17 @@ export class UsersService {
   }
 
   async createDirector(createDirectorDto: CreateDirectorDto) {
-    const existing = await this.userModel.findOne({ username: createDirectorDto.username });
+    const existing = await this.userModel.findOne({
+      username: createDirectorDto.username,
+    });
     if (existing) {
       throw new BadRequestException('Username is already taken!');
     }
 
-    const hashedPassword = await bcrypt.hash(createDirectorDto.password || '12345678', 10);
+    const hashedPassword = await bcrypt.hash(
+      createDirectorDto.password || '12345678',
+      10,
+    );
 
     const user = new this.userModel({
       fullname: createDirectorDto.fullname,
@@ -176,16 +214,20 @@ export class UsersService {
   async deleteUser(type: string, id: string) {
     let username = '';
     if (type === 'student') {
-      const s = await this.studentModel.findOneAndDelete({ studentId: id }).exec();
-      if(s) username = s.username;
+      const s = await this.studentModel
+        .findOneAndDelete({ studentId: id })
+        .exec();
+      if (s) username = s.username;
     } else if (type === 'teacher') {
-      const t = await this.teacherModel.findOneAndDelete({ teacherId: id }).exec();
-      if(t) username = t.username;
+      const t = await this.teacherModel
+        .findOneAndDelete({ teacherId: id })
+        .exec();
+      if (t) username = t.username;
     } else if (type === 'director') {
       const d = await this.directorModel.findByIdAndDelete(id).exec();
-      if(d) username = d.username;
+      if (d) username = d.username;
     }
-    
+
     if (username) {
       await this.userModel.findOneAndDelete({ username }).exec();
     }
@@ -207,21 +249,31 @@ export class UsersService {
     delete specificUpdate.password;
 
     if (role === 'student') {
-      return this.studentModel.findOneAndUpdate({ username }, specificUpdate, { new: true }).exec();
+      return this.studentModel
+        .findOneAndUpdate({ username }, specificUpdate, { new: true })
+        .exec();
     } else if (role === 'teacher') {
-      return this.teacherModel.findOneAndUpdate({ username }, specificUpdate, { new: true }).exec();
+      return this.teacherModel
+        .findOneAndUpdate({ username }, specificUpdate, { new: true })
+        .exec();
     } else if (role === 'director') {
-      return this.directorModel.findOneAndUpdate({ username }, specificUpdate, { new: true }).exec();
+      return this.directorModel
+        .findOneAndUpdate({ username }, specificUpdate, { new: true })
+        .exec();
     }
     throw new BadRequestException('Invalid role');
   }
 
   async saveRefreshToken(userId: string, refreshToken: string) {
     const hashedToken = await bcrypt.hash(refreshToken, 10);
-    await this.userModel.findByIdAndUpdate(userId, { refreshToken: hashedToken }).exec();
+    await this.userModel
+      .findByIdAndUpdate(userId, { refreshToken: hashedToken })
+      .exec();
   }
 
   async removeRefreshToken(userId: string) {
-    await this.userModel.findByIdAndUpdate(userId, { $unset: { refreshToken: 1 } }).exec();
+    await this.userModel
+      .findByIdAndUpdate(userId, { $unset: { refreshToken: 1 } })
+      .exec();
   }
 }

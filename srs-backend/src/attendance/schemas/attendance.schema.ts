@@ -24,4 +24,7 @@ export class Attendance {
 export const AttendanceSchema = SchemaFactory.createForClass(Attendance);
 
 // Compound index to ensure one record per student per subject per date
-AttendanceSchema.index({ studentId: 1, subjectCode: 1, date: 1 }, { unique: true });
+AttendanceSchema.index(
+  { studentId: 1, subjectCode: 1, date: 1 },
+  { unique: true },
+);

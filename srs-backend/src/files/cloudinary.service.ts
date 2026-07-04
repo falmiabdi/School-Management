@@ -10,14 +10,19 @@ export class CloudinaryService {
   uploadFile(file: Express.Multer.File): Promise<CloudinaryResponse> {
     const config = cloudinary.config();
     console.log('Cloudinary Config Check - Cloud Name:', config.cloud_name);
-    
+
     if (!config.cloud_name) {
       console.error('Cloudinary is NOT configured! Check CloudinaryProvider.');
     }
 
-    console.log('CloudinaryService: Starting upload for field:', file.fieldname);
+    console.log(
+      'CloudinaryService: Starting upload for field:',
+      file.fieldname,
+    );
     if (!file.buffer) {
-      console.error('CloudinaryService: No file buffer found! Check multer configuration.');
+      console.error(
+        'CloudinaryService: No file buffer found! Check multer configuration.',
+      );
       return Promise.reject(new Error('No file buffer found'));
     }
 
@@ -32,7 +37,7 @@ export class CloudinaryService {
           return reject(new Error('Cloudinary upload failed'));
         }
         console.log('Cloudinary Upload Success:', result.secure_url);
-        resolve(result as CloudinaryResponse);
+        resolve(result);
       });
 
       try {

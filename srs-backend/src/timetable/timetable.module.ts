@@ -6,7 +6,9 @@ import { Timetable, TimetableSchema } from './schemas/timetable.schema';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Timetable.name, schema: TimetableSchema }]),
+    MongooseModule.forFeature([
+      { name: Timetable.name, schema: TimetableSchema },
+    ]),
   ],
   controllers: [TimetableController],
   providers: [TimetableService],

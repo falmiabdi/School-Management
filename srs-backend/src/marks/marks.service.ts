@@ -10,7 +10,8 @@ import { UpsertMarkDto } from './dto/upsert-mark.dto';
 export class MarksService {
   constructor(
     @InjectModel(Mark.name) private markModel: Model<MarkDocument>,
-    @InjectModel(MarkSchema.name) private markSchemaModel: Model<MarkSchemaDocument>,
+    @InjectModel(MarkSchema.name)
+    private markSchemaModel: Model<MarkSchemaDocument>,
   ) {}
 
   async createSchema(createSchemaDto: CreateMarkSchemaDto) {
@@ -39,11 +40,13 @@ export class MarksService {
     const { studentId, teacherId, subjectCode, scores } = upsertMarkDto;
     const total = scores.reduce((sum, score) => sum + score, 0);
 
-    return this.markModel.findOneAndUpdate(
-      { studentId, teacherId, subjectCode },
-      { scores, total },
-      { new: true, upsert: true }, // Insert if not exists, update if exists
-    ).exec();
+    return this.markModel
+      .findOneAndUpdate(
+        { studentId, teacherId, subjectCode },
+        { scores, total },
+        { new: true, upsert: true }, // Insert if not exists, update if exists
+      )
+      .exec();
   }
 
   async getMarksByTeacher(teacherId: string) {
@@ -54,15 +57,17 @@ export class MarksService {
     // We also need to bring the schema along so the frontend knows what the columns mean
     const marks = await this.markModel.find({ studentId }).exec();
     const result: any[] = [];
-    
+
     for (const mark of marks) {
-      const schema = await this.markSchemaModel.findOne({ teacherId: mark.teacherId }).exec();
+      const schema = await this.markSchemaModel
+        .findOne({ teacherId: mark.teacherId })
+        .exec();
       result.push({
         mark,
         schema: schema ? schema.columns : [],
       });
     }
-    
+
     return result;
   }
 }

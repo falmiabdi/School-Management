@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Param, Delete, Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { TimetableService } from './timetable.service';
 import { CreateTimetableDto } from './dto/create-timetable.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -19,7 +28,10 @@ export class TimetableController {
   }
 
   @Get('class')
-  findByClass(@Query('grade') grade: string, @Query('class') className: string) {
+  findByClass(
+    @Query('grade') grade: string,
+    @Query('class') className: string,
+  ) {
     return this.timetableService.findByClass(Number(grade), className);
   }
 
